@@ -36,6 +36,10 @@ def status_response():
     response = get_status()
     return response
 
+@app.route('/health')
+def resturn_fake_health():
+    return {'health_status':'healthy'}
+
 
 @app.route('/static')
 def send_report():
@@ -43,4 +47,4 @@ def send_report():
     return app.send_static_file('index.html')
 
 if __name__ == '__main__':
-    app.run()
+    app.run(host='0.0.0.0', port=5000)
