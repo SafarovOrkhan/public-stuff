@@ -1,8 +1,9 @@
-from flask import Flask
+from flask import Flask , jsonify , request
 from flask import render_template
 import socket
 import random
 import json
+import requests
 
 def get_status():
     fqdn = socket.getfqdn()
@@ -35,6 +36,23 @@ app = Flask(__name__,static_folder="static_files", static_url_path='')
 def status_response():
     response = get_status()
     return response
+
+@app.route("/api/weather", methods=["POST"])
+def weather():
+    data = request.get_json()
+    city = data["city"]
+    response = requests.get(f"http://wttr.in/{city}?format=j1")
+    result = response.json()
+    current = result["current_condition"][0]
+    nearest = result["nearest_area"][0]
+    return jsonify({
+        "city": city,
+        "nearest_area": nearest["areaName"][0]["value"],
+        "temp_c": current["temp_C"],
+        "feels_like_c": current["FeelsLikeC"],
+        "description": current["weatherDesc"][0]["value"],
+        "humidity": current["humidity"]
+    })
 
 @app.route('/health')
 def resturn_fake_health():
