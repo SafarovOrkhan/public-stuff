@@ -31,7 +31,7 @@ def get_status():
 
 app = Flask(__name__,static_folder="static_files", static_url_path='')
 
-@app.route('/status')
+@app.route('/api/status')
 def status_response():
     response = get_status()
     return response
